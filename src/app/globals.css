@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-black font-sans text-base text-zinc-50 antialiased;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 md:px-6;
+  }
+
+  /* Khoảng cách section: 48px mobile, 96px desktop */
+  .section {
+    @apply relative py-12 md:py-24;
+  }
+
+  .section-title {
+    @apply text-balance text-[28px] font-extrabold leading-tight tracking-tight text-white md:text-4xl lg:text-5xl;
+  }
+
+  /* Chữ tô gradient chỉ hiện trong khung nền: chừa lề để không cắt dấu tiếng Việt */
+  .text-gold-gradient {
+    @apply -mx-[0.1em] box-decoration-clone bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 bg-clip-text px-[0.1em] py-[0.15em] text-transparent;
+  }
+
+  /* Nhãn viên thuốc viền vàng phía trên tiêu đề */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-gold-400/25 bg-black/40 px-4 py-1.5 text-[13px] font-semibold text-gold-300;
+  }
+
+  /* Thẻ tối trên nền đen */
+  .panel {
+    @apply rounded-card border border-zinc-800 bg-gradient-to-br from-zinc-900/90 to-black/90 shadow-[0_20px_60px_rgba(0,0,0,0.55)];
+  }
+
+  /* Nút trên web bán hàng: cao tối thiểu 44px */
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-btn px-4 text-[15px] font-semibold transition;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black;
+  }
+
+  .btn-gold {
+    @apply btn bg-gradient-to-r from-gold-400 to-gold-600 font-bold text-black shadow-lg shadow-gold-500/25 hover:shadow-gold-500/50 hover:brightness-110;
+  }
+
+  .btn-outline {
+    @apply btn border border-white/15 bg-zinc-900/60 text-zinc-100 hover:border-gold-500/50 hover:bg-zinc-800/70;
+  }
+
+  .btn-zalo {
+    @apply btn bg-zalo text-white hover:brightness-110;
+  }
+
+  .btn-telegram {
+    @apply btn bg-telegram text-white hover:brightness-110;
+  }
+
+  .link-gold {
+    @apply btn px-0 text-gold-300 hover:text-gold-200 hover:underline;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}
+
+/* Trang chủ: nhân vật hiện dần, hàng logo trồi lên lần lượt (tổng dưới 1,2 giây).
+   Dùng fill "backwards" để sau khi chạy xong, hiệu ứng hover của ô logo vẫn hoạt động. */
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.hero-fade {
+  animation: hero-fade 0.5s ease-out backwards;
+}
+.hero-rise {
+  animation: hero-rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
