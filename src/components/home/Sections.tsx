@@ -2,7 +2,10 @@ import { ArrowRight, Facebook, Music2, ReceiptText, ShieldCheck, Sparkles, UserR
 import Image from "next/image";
 import Link from "next/link";
 import { ContactButtons } from "@/components/contact/ContactButtons";
-import { cn } from "@/lib/cn";
+import { AiLogo } from "@/components/products/AiLogo";
+import { Reveal } from "@/components/ui/Reveal";
+import { formatPrice } from "@/lib/catalog/format";
+import type { ShowcaseAi } from "@/components/home/HeroShowcase";
 import { formatHours } from "@/lib/contact";
 import { BRAND, BUY_STEPS, COMMITMENTS } from "@/lib/site/config";
 import { normalizeFacebookUrl, normalizeTiktokUrl } from "@/lib/socialLinks";
@@ -10,17 +13,56 @@ import type { SiteSettings, Testimonial } from "@/types/domain";
 
 const ICONS = { shield: ShieldCheck, wrench: Wrench, user: UserRound, receipt: ReceiptText };
 
+/** Bảng giá gọn trên trang chủ: mỗi AI một ô, bấm vào xem đủ các gói */
+export function PriceBoard({ items }: { items: ShowcaseAi[] }) {
+  return (
+    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map((item) => {
+        const prices = item.plans.filter((plan) => plan.in_stock && plan.price_from_vnd).map((plan) => plan.price_from_vnd as number);
+        const from = prices.length ? Math.min(...prices) : null;
+        return (
+          <li key={item.id}>
+            <Link
+              href={`/san-pham/${item.slug}`}
+              className="group flex h-full items-center gap-4 rounded-card border border-zinc-800 bg-zinc-950 p-4 transition duration-200 hover:-translate-y-1 hover:border-white/40 hover:bg-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <AiLogo name={item.name} slug={item.slug} logoUrl={item.logo_url} size={48} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-bold text-white">{item.name}</span>
+                <span className="mt-0.5 block text-[13px] text-zinc-400">
+                  {item.plans.length ? `${item.plans.length} gói` : "Nhắn shop báo giá"}
+                </span>
+                <span className="mt-1 block text-[15px] text-zinc-200">
+                  {from ? (
+                    <>
+                      Từ <strong className="text-lg font-bold text-white">{formatPrice(from)}</strong>
+                    </>
+                  ) : (
+                    "Liên hệ báo giá"
+                  )}
+                </span>
+              </span>
+              <ArrowRight className="h-5 w-5 shrink-0 text-zinc-500 transition group-hover:translate-x-1 group-hover:text-white" aria-hidden="true" />
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function HowToBuy() {
   return (
     <section id="cach-mua" className="section">
       <div className="container-page">
+        <Reveal>
         <h2 className="section-title text-center">
           Mua <span className="text-gold-gradient">thế nào?</span>
         </h2>
         <ol className="mt-8 grid gap-4 md:mt-14 md:grid-cols-3 md:gap-6">
           {BUY_STEPS.map((step, index) => (
-            <li key={step.title} className="panel p-6">
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-lg font-extrabold text-black shadow-lg">
+            <li key={step.title} className="panel p-6 transition hover:-translate-y-1 hover:border-zinc-700">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-lg font-extrabold text-black">
                 {index + 1}
               </span>
               <h3 className="mt-4 text-lg font-bold text-white">{step.title}</h3>
@@ -28,6 +70,7 @@ export function HowToBuy() {
             </li>
           ))}
         </ol>
+        </Reveal>
       </div>
     </section>
   );
@@ -36,23 +79,18 @@ export function HowToBuy() {
 export function Commitments({ settings }: { settings: SiteSettings }) {
   return (
     <section id="cam-ket" className="section">
-      <div className="container-page text-center">
+      <Reveal className="container-page text-center">
         <h2 className="section-title uppercase">
           <span className="text-gold-gradient">Cam kết</span> của <span className="text-zinc-200">{BRAND}</span>
         </h2>
         <p className="mt-4 text-[15px] font-semibold tracking-wide text-gold-300">{settings.slogan}</p>
         <ul className="mt-8 grid gap-4 text-left sm:grid-cols-2 md:mt-14 md:gap-6 lg:grid-cols-4">
-          {COMMITMENTS.map((item, index) => {
+          {COMMITMENTS.map((item) => {
             const Icon = ICONS[item.icon];
             return (
               <li key={item.title} className="panel p-6 transition hover:-translate-y-1 hover:border-zinc-700">
-                <span
-                  className={cn(
-                    "inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br shadow-lg",
-                    index % 3 === 2 ? "from-lacquer-500 to-lacquer-600" : "from-gold-500 to-gold-600"
-                  )}
-                >
-                  <Icon className="h-6 w-6 text-black/90" aria-hidden="true" />
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white">
+                  <Icon className="h-6 w-6 text-black" aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 text-lg font-bold text-white">{item.title}</h3>
                 <p className="mt-2 text-[15px] text-zinc-400">{item.text}</p>
@@ -74,7 +112,7 @@ export function Commitments({ settings }: { settings: SiteSettings }) {
           Xem chính sách bảo hành, hoàn tiền
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -149,7 +187,7 @@ export function faqWithHours(settings: SiteSettings) {
 export function Faq({ settings }: { settings: SiteSettings }) {
   return (
     <section id="faq" className="section">
-      <div className="container-page max-w-3xl">
+      <Reveal className="container-page max-w-3xl">
         <h2 className="section-title text-center">
           Câu hỏi <span className="text-gold-gradient">thường gặp</span>
         </h2>
@@ -172,7 +210,7 @@ export function Faq({ settings }: { settings: SiteSettings }) {
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

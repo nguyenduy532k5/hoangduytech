@@ -61,12 +61,9 @@ export function SiteHeader({ tagline }: { tagline: string }) {
               <span className="max-[359px]:hidden">Nhắn </span>Zalo
             </span>
           </ContactLink>
-          <Link
-            href="/login"
-            className="hidden min-h-10 items-center rounded-btn bg-white px-4 text-sm font-semibold text-black transition hover:bg-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black md:inline-flex md:min-h-11 md:text-lg"
-          >
-            Đăng nhập
-          </Link>
+          <ContactLink channel="zalo" position="header" className="btn hidden bg-white font-bold text-black hover:bg-zinc-200 md:inline-flex md:min-h-11 md:px-6 md:text-lg">
+            Nhắn Zalo
+          </ContactLink>
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}

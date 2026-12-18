@@ -25,7 +25,7 @@ export function ProductCard({
       className={cn(
         "relative flex h-full flex-col overflow-hidden rounded-3xl border-2 bg-gradient-to-br p-5 shadow-xl transition duration-300 hover:-translate-y-1 md:p-6",
         featured
-          ? "border-gold-500/60 from-gold-950/60 via-zinc-900 to-zinc-950 shadow-gold-500/25 hover:shadow-gold-500/40"
+          ? "border-white/35 from-zinc-900 to-black shadow-black/60 hover:border-white/60"
           : "border-zinc-800 from-zinc-900/90 to-black shadow-black/60 hover:border-zinc-700",
         className
       )}
@@ -77,7 +77,7 @@ export function ProductCard({
                 <strong
                   className={cn(
                     "font-extrabold leading-tight",
-                    featured ? "text-4xl text-gold-400 md:text-5xl" : "text-[32px] text-white"
+                    featured ? "text-4xl text-white md:text-5xl" : "text-[32px] text-white"
                   )}
                 >
                   {formatPrice(price)}
@@ -90,14 +90,13 @@ export function ProductCard({
               {product.duration_label ? (
                 <p className="text-[13px] text-zinc-400">Thời hạn {product.duration_label}</p>
               ) : null}
-              <p className={cn("text-2xl font-extrabold leading-tight", featured ? "text-gold-400" : "text-white")}>
+              <p className={cn("text-2xl font-extrabold leading-tight", "text-white")}>
                 Liên hệ để báo giá
               </p>
             </>
           )}
         </div>
         <QuoteButton
-          featured={featured}
           product={{ name: product.name, code: product.code, duration_label: product.duration_label }}
         />
       </div>

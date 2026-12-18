@@ -113,7 +113,9 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
         <p>
           © {new Date().getFullYear()} {BRAND}. All rights reserved.
         </p>
-        <p>🇻🇳 Sản phẩm Việt Nam</p>
+        <Link href="/login" className="text-zinc-500 transition hover:text-white">
+          Nhân viên đăng nhập
+        </Link>
       </div>
 
       <div

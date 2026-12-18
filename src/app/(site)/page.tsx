@@ -2,16 +2,16 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Zap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { GiftBox } from "@/components/home/GiftBox";
-import { Commitments, Faq, faqWithHours, Feedback, FinalCta, HowToBuy } from "@/components/home/Sections";
+import { Commitments, Faq, faqWithHours, Feedback, FinalCta, HowToBuy, PriceBoard } from "@/components/home/Sections";
 import { HeroShowcase, type ShowcaseAi } from "@/components/home/HeroShowcase";
 import { TrustBadges } from "@/components/home/TrustBadges";
 import { CatalogError } from "@/components/products/CatalogError";
-import { ProductBrowser } from "@/components/products/ProductBrowser";
+import { Reveal } from "@/components/ui/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getCatalog, getSettings } from "@/lib/catalog/server";
-import { tabsWithProducts, toCards } from "@/lib/catalog/view";
+import { toCards } from "@/lib/catalog/view";
 import { pageMetadata, productsJsonLd } from "@/lib/seo";
 import { BRAND, SITE_DESCRIPTION } from "@/lib/site/config";
 
@@ -22,8 +22,6 @@ export const metadata: Metadata = pageMetadata({
   description: SITE_DESCRIPTION,
   path: "/"
 });
-
-const MAX_HOME_PRODUCTS = 9;
 
 /** Ảnh nền nhân vật: bỏ file vào public/images/hero-person.(webp|png|jpg). Chưa có thì hero chỉ hiện nền đen. */
 function findHeroImage() {
@@ -39,8 +37,6 @@ export default async function HomePage() {
     getSettings()
   ]);
   const cards = toCards(products, categories);
-  const featured = products.filter((p) => p.is_featured);
-  const defaultIds = (featured.length ? featured : products.slice(0, MAX_HOME_PRODUCTS)).map((p) => p.id);
   const showcase: ShowcaseAi[] = categories.map((c) => ({
     id: c.id,
     slug: c.slug,
@@ -57,21 +53,13 @@ export default async function HomePage() {
     <>
       <HeroShowcase items={showcase} heroSrc={findHeroImage()} />
 
-      <section id="san-pham" className="relative scroll-mt-16 py-4 md:py-24">
-        <div className="container-page">
-          <div className="mb-3 text-center md:mb-10">
-            <p className="eyebrow hidden md:inline-flex">
-              <Zap className="h-4 w-4" aria-hidden="true" />
-              Gói PRO / PREMIUM • Giá cực tốt
-            </p>
-            <h2 className="section-title text-2xl md:mt-6">Gói AI dành cho người Việt</h2>
-            <p className="mt-4 hidden text-lg text-zinc-400 md:block">Chọn AI → chọn gói → nhắn shop báo giá.</p>
+      <section id="san-pham" className="relative scroll-mt-16 py-12 md:py-24">
+        <Reveal className="container-page">
+          <div className="mb-6 text-center md:mb-10">
+            <h2 className="section-title">Bảng giá các gói AI</h2>
+            <p className="mt-3 text-zinc-400 md:text-lg">Chọn một AI để xem đủ các gói, rồi nhắn shop báo giá.</p>
           </div>
-          {failed ? (
-            <CatalogError retryHref="/" />
-          ) : (
-            <ProductBrowser products={cards} tabs={tabsWithProducts(categories, products)} defaultIds={defaultIds} />
-          )}
+          {failed ? <CatalogError retryHref="/" /> : <PriceBoard items={showcase} />}
           <div className="mt-6 text-center">
             <Link href="/san-pham" className="btn-outline">
               Xem tất cả sản phẩm
@@ -80,7 +68,7 @@ export default async function HomePage() {
           </div>
           <TrustBadges className="md:hidden" />
           <GiftBox gifts={settings.gifts_html} />
-        </div>
+        </Reveal>
       </section>
 
       <HowToBuy />

@@ -70,6 +70,13 @@ export default async function ContactPage() {
           ) : null}
         </div>
 
+        {!zalo.length && !telegram && !phone && !email ? (
+          <div className={`${card} mt-4 text-center`}>
+            <p className="font-bold">Kênh liên hệ đang được cập nhật</p>
+            <p className="mt-1 text-[15px] text-zinc-400">Bạn vui lòng quay lại sau ít phút hoặc xem trang Chính sách trong lúc chờ.</p>
+          </div>
+        ) : null}
+
         {phone || email ? (
           <div className={`${card} mt-4 space-y-1`}>
             {phone ? (

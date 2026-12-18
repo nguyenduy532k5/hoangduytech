@@ -60,7 +60,9 @@ export function HeroShowcase({ items, heroSrc }: { items: ShowcaseAi[]; heroSrc:
   const [dock, setDock] = useState<Dock | null>(null);
   const [away, setAway] = useState<ReadonlySet<string>>(new Set());
   const [wide, setWide] = useState(false);
+  const [stage, setStage] = useState<{ x: number; s: number } | null>(null);
 
+  const sectionRef = useRef<HTMLElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const pictureRef = useRef<HTMLDivElement>(null);
   const logoRefs = useRef(new Map<string, HTMLElement>());
@@ -138,6 +140,27 @@ export function HeroShowcase({ items, heroSrc }: { items: ShowcaseAi[]; heroSrc:
     return () => window.removeEventListener("resize", onResize);
   }, [dock?.slug, measure]);
 
+  // Khung sản phẩm mở thì dồn tiêu đề và hàng logo sang trái, thu nhỏ vừa phần còn trống để không bị che
+  const panelOpen = ai !== null;
+  useEffect(() => {
+    if (!panelOpen || !wide) {
+      setStage(null);
+      return;
+    }
+    const fit = () => {
+      const section = sectionRef.current?.getBoundingClientRect();
+      const box = boxRef.current?.getBoundingClientRect();
+      if (!section || !box) return;
+      const panelWidth = Math.max(336, Math.min(416, section.width * 0.42));
+      const rowWidth = box.width * (items.length * 0.073 + Math.max(0, items.length - 1) * 0.02);
+      const room = section.width - panelWidth - 32;
+      setStage({ x: -panelWidth / 2, s: Math.min(1, room / rowWidth) });
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [panelOpen, wide, items.length]);
+
   const markAway = useCallback((slug: string, isAway: boolean) => {
     setAway((current) => {
       const next = new Set(current);
@@ -155,7 +178,7 @@ export function HeroShowcase({ items, heroSrc }: { items: ShowcaseAi[]; heroSrc:
       : null;
 
   return (
-    <section data-hero className="relative overflow-hidden bg-black md:-mt-20">
+    <section ref={sectionRef} data-hero className="relative overflow-hidden bg-black md:-mt-20">
       {/* Bấm ra ngoài thì đóng. Nằm dưới ô logo và khung sản phẩm. */}
       {ai ? (
         <div aria-hidden="true" onClick={() => close(false)} className="fixed inset-0 z-[55] bg-black/60 md:absolute md:z-10 md:bg-transparent" />
@@ -181,7 +204,10 @@ export function HeroShowcase({ items, heroSrc }: { items: ShowcaseAi[]; heroSrc:
           <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black to-transparent md:hidden" />
         </div>
 
-        <div className="relative z-20 -mt-12 px-4 pb-8 text-center md:absolute md:inset-x-0 md:bottom-0 md:mt-0 md:px-0 md:pb-[2.2%]">
+        <div
+          style={stage ? { transform: `translateX(${stage.x}px) scale(${stage.s})` } : undefined}
+          className="relative z-20 -mt-12 px-4 pb-8 text-center md:absolute md:inset-x-0 md:bottom-0 md:mt-0 md:origin-bottom md:px-0 md:pb-[2.2%] md:transition-transform md:duration-300 md:ease-out motion-reduce:transition-none"
+        >
           <h1 className="text-balance text-[26px] font-bold leading-tight text-white md:text-[clamp(1.5rem,3.1vw,2.75rem)]">
             Mọi công cụ AI, trong một chạm
           </h1>
@@ -209,7 +235,7 @@ export function HeroShowcase({ items, heroSrc }: { items: ShowcaseAi[]; heroSrc:
                     style={{ animationDelay: `${0.3 + index * 0.05}s` }}
                     className={cn(
                       "hero-rise group flex w-full flex-col items-center gap-2 transition-opacity duration-300 focus-visible:outline-none",
-                      selected && !active && "opacity-40 hover:opacity-80"
+                      selected && !active && "opacity-60 hover:opacity-90"
                     )}
                   >
                     <span
