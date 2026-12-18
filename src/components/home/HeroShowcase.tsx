@@ -34,10 +34,11 @@ export type ShowcaseAi = {
 };
 
 /**
- * Vị trí lòng bàn tay trái, tính theo tỉ lệ cả khung hero (0–1). Trên máy tính ảnh nhân vật
- * chiếm 86% chiều cao khung, nhích lên 3,4% và mờ dần ở khoảng 65–80%. Đổi ảnh khác thì chỉnh hai số này cho logo đáp đúng bàn tay.
+ * Vị trí lòng bàn tay trái trong ảnh nhân vật, tính theo tỉ lệ khung ảnh (0–1).
+ * Trên máy tính ảnh rộng 56% khung hero, nằm dưới thanh menu. Đổi ảnh khác thì chỉnh hai số này
+ * cho logo đáp đúng bàn tay.
  */
-const PALM = { x: 0.287, y: 0.42 };
+const PALM = { x: 0.098, y: 0.47 };
 const FLY_SECONDS = 0.6;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -61,6 +62,7 @@ export function HeroShowcase({ items, heroSrc }: { items: ShowcaseAi[]; heroSrc:
   const [wide, setWide] = useState(false);
 
   const boxRef = useRef<HTMLDivElement>(null);
+  const pictureRef = useRef<HTMLDivElement>(null);
   const logoRefs = useRef(new Map<string, HTMLElement>());
   const tileRefs = useRef(new Map<string, HTMLButtonElement>());
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -146,7 +148,11 @@ export function HeroShowcase({ items, heroSrc }: { items: ShowcaseAi[]; heroSrc:
   }, []);
 
   const box = boxRef.current?.getBoundingClientRect();
-  const target = dock && box ? { x: box.width * PALM.x, y: box.height * PALM.y } : null;
+  const picture = pictureRef.current?.getBoundingClientRect();
+  const target =
+    dock && box && picture
+      ? { x: picture.left - box.left + picture.width * PALM.x, y: picture.top - box.top + picture.height * PALM.y }
+      : null;
 
   return (
     <section data-hero className="relative overflow-hidden bg-black md:-mt-20">
@@ -159,15 +165,15 @@ export function HeroShowcase({ items, heroSrc }: { items: ShowcaseAi[]; heroSrc:
         ref={boxRef}
         className="relative mx-auto w-full md:aspect-video md:w-[min(100%,calc(100svh*16/9))]"
       >
-        <div className="hero-fade relative aspect-[4/3] w-full md:absolute md:inset-x-0 md:top-[-3.4%] md:h-[86%] md:aspect-auto md:[mask-image:linear-gradient(to_bottom,black_64%,transparent_81%)]">
+        <div ref={pictureRef} className="hero-fade relative aspect-[3/2] w-full md:absolute md:left-1/2 md:top-[max(8.6%,5.4rem)] md:w-[56.25%] md:-translate-x-1/2 md:[mask-image:linear-gradient(to_bottom,black_80%,transparent_98%)]">
           {heroSrc ? (
             <Image
               src={heroSrc}
               alt=""
               fill
               priority
-              sizes="(min-width: 768px) 100vw, 100vw"
-              className="object-cover object-[50%_20%] md:object-contain md:object-top"
+              sizes="(min-width: 768px) 60vw, 100vw"
+              className="object-contain"
             />
           ) : (
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(255,255,255,0.1),transparent_60%)]" />
