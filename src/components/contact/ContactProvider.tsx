@@ -209,7 +209,7 @@ function ContactSheet({
           <p className="mt-2 flex items-start gap-1.5 text-[13px] text-zinc-400">
             {sheet.copied ? (
               <>
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-green-400" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-white" />
                 {copiedLabel}, dán vào Zalo để shop báo giá nhanh.
               </>
             ) : (

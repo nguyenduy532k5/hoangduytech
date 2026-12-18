@@ -54,14 +54,14 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
             flexDirection: "column",
             justifyContent: "space-between",
             padding: "56px 72px",
-            borderTop: "12px solid #F2B705",
+            borderTop: "12px solid #FFFFFF",
             background: "linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.82) 55%, rgba(0,0,0,0.35) 100%)"
           }}
         >
-          <div style={{ display: "flex", fontSize: 36, fontWeight: 800, color: "#FFD012" }}>{BRAND}</div>
+          <div style={{ display: "flex", fontSize: 36, fontWeight: 800, color: "#FFFFFF" }}>{BRAND}</div>
           <div style={{ display: "flex", flexDirection: "column", maxWidth: 940 }}>
             <div style={{ display: "flex", fontSize: 72, fontWeight: 800, lineHeight: 1.2 }}>{title}</div>
-            <div style={{ display: "flex", marginTop: 20, fontSize: 44, color: "#FFE13D" }}>
+            <div style={{ display: "flex", marginTop: 20, fontSize: 44, color: "#E4E4E7" }}>
               {min ? `Chỉ từ ${formatPrice(min)}/tháng` : "Nhắn shop để được báo giá"}
             </div>
           </div>

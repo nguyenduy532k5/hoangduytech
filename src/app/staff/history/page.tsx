@@ -174,9 +174,9 @@ export default function Page() {
                   fontSize: "12px",
                 }}
                 labelStyle={{ color: "#fafafa" }}
-                itemStyle={{ color: "#fbbf24" }}
+                itemStyle={{ color: "#ffffff" }}
               />
-              <Bar dataKey="hours" fill="#fbbf24" radius={[8, 8, 0, 0]} />
+              <Bar dataKey="hours" fill="#ffffff" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         )}

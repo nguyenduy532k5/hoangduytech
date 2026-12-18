@@ -367,7 +367,7 @@ function PlanCard({ plan }: { plan: ShowcasePlan }) {
         <span
           className={cn(
             "shrink-0 rounded-full px-2.5 py-0.5 text-[13px] font-semibold",
-            plan.in_stock ? "bg-emerald-500/15 text-emerald-300" : "bg-red-500/15 text-red-300"
+            plan.in_stock ? "bg-white/15 text-white" : "bg-white/5 text-zinc-500"
           )}
         >
           {plan.in_stock ? "Còn hàng" : "Hết hàng"}
